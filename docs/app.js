@@ -22,9 +22,13 @@ precision mediump float; in vec3 v_col; out vec4 o; void main(){ o = vec4(v_col,
   const onbellek = new Map();
   async function kur(id) {
     if (onbellek.has(id)) { const k = onbellek.get(id); onbellek.delete(id); onbellek.set(id, k); return k; }
-    const r = await fetch('veri/' + id + '.json'); if (!r.ok) throw new Error('veri yok');
-    const M = await r.json();
-    const b = modelKur(M), v = b.v, o = olc(v);
+    let M, b;
+    if (typeof ELLE !== 'undefined' && ELLE[id]) { M = ELLE[id].bilgi; b = ELLE[id].kur(); }
+    else {
+      const r = await fetch('veri/' + id + '.json'); if (!r.ok) throw new Error('veri yok');
+      M = await r.json(); b = modelKur(M);
+    }
+    const v = b.v, o = olc(v);
     zeminDoldur(v, b.zemin);
     const me = meshle(v);
     const vao = gl.createVertexArray(); gl.bindVertexArray(vao);
@@ -159,10 +163,21 @@ precision mediump float; in vec3 v_col; out vec4 o; void main(){ o = vec4(v_col,
     A: { metin: 'OSM 3B modeli', tur: 'kesin' },
     B: { metin: 'Çizim + yükseklik etiketi', tur: 'kesin' },
     C: { metin: 'Yükseklik tahmin', tur: 'tahmin' },
+    E: { metin: 'Elle modellendi', tur: 'kesin' },
   };
   const ond = (n) => n.toLocaleString('tr-TR', { maximumFractionDigits: 1 });
   function kart(M, o, u) {
     $('k-ad').textContent = M.ad;
+    if (M.elle) {   // elle modellenen yapı: ölçüler ve kaynaklar modelin kendi kaydından
+      $('k-gercek').textContent = M.gercek;
+      $('k-model').textContent = `${o.w} × ${o.d} × ${o.h} m`; $('k-kup').textContent = sayi(o.n) + ' küp';
+      $('k-rozet').textContent = ROZET.E.metin; $('k-rozet').dataset.tur = ROZET.E.tur;
+      const kd = $('k-kaynak'); kd.textContent = '';
+      M.kaynaklar.forEach(([etiket, url], i) => { if (i) kd.append(' · '); const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = etiket; kd.append(a); });
+      $('k-tahmin').textContent = M.tahmin; $('k-tahmin-b').hidden = $('k-tahmin').hidden = !M.tahmin;
+      $('k-not').textContent = bayrak(u.kod) + ' ' + u.ad + '. ' + M.aciklama;
+      return;
+    }
     const yk = M.yk, kay = M.kaynak === 'parca' ? `${M.n} parçalı OSM 3B modeli` : (M.kaynak === 'binalar' ? `${M.n} bina çizimi` : 'OSM taban çizimi');
     $('k-gercek').textContent = `Taban ${ond(M.w)} × ${ond(M.d)} m, en yüksek nokta ${ond(M.h)} m (${kay})`;
     $('k-model').textContent = `${o.w} × ${o.d} × ${o.h} m`; $('k-kup').textContent = sayi(o.n) + ' küp';

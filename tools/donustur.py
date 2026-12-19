@@ -381,9 +381,13 @@ def main():
     wdf = os.path.join(KOK, "cache/wd.json"); wd = json.load(open(wdf)) if os.path.exists(wdf) else {}
     sadece = [a for a in sys.argv[1:] if not a.startswith("-")]
     dzf = os.path.join(KOK, "duzelt.json"); DZ = json.load(open(dzf)) if os.path.exists(dzf) else {}
-    dizin = {}; ist = dict(A=0, B=0, C=0); sorun = []
+    dizin = {}; ist = dict(A=0, B=0, C=0, E=0); sorun = []
     for k, v in S.items():
         if sadece and k not in sadece: continue
+        el = DZ.get(k, {}).get("elle")
+        if el:   # elle modellenen yapı (docs/elle.js): veri dosyası üretilmez, dizine yüksekliğiyle girer
+            ist["E"] += 1
+            dizin.setdefault(v["kod"], dict(kod=v["kod"], ad=v["ulke"], kita=v["kita"], y=[]))["y"].append(dict(id=k, ad=v["ad"], h=el["h"], r="E")); continue
         if "yok" in v: sorun.append((k, v["yok"])); continue
         f = os.path.join(KOK, "cache/ovp", k + ".json")
         if not os.path.exists(f): sorun.append((k, "parça verisi çekilmedi" + (" (çok büyük alan %d × %d m)" % (v["w"], v["d"]) if max(v["w"], v["d"]) > 900 else ""))); continue
@@ -396,7 +400,7 @@ def main():
         dizin.setdefault(v["kod"], dict(kod=v["kod"], ad=v["ulke"], kita=v["kita"], y=[]))["y"].append(dict(id=k, ad=v["ad"], h=round(m["h"]), r=m["rozet"]))
         if "-v" in sys.argv: print("%-34s %-7s %s %3d prizma  %5.0f × %-5.0f × %-5.0f %s" % (k[:34], m["kaynak"], m["rozet"], m["n"], m["w"], m["d"], m["h"], "; ".join(m["notlar"])[:70]))
     if not sadece:
-        uretilen = {y["id"] for u in dizin.values() for y in u["y"]}
+        uretilen = {y["id"] for u in dizin.values() for y in u["y"] if y["r"] != "E"}
         for f in os.listdir(CIKTI):   # artık üretilmeyen eski dosyaları sil
             if f.endswith(".json") and f[:-5] not in uretilen: os.remove(os.path.join(CIKTI, f))
         sira = ["Avrupa", "Asya", "Afrika", "Kuzey Amerika", "Güney Amerika", "Okyanusya"]
