@@ -1,0 +1,20 @@
+{
+ "bw-milli-meclis-gaborone": {
+  "osm": "way/91739116"
+ },
+ "jp-todai-ji-buyuk-buda-salonu": {
+  "nomyok": true
+ },
+ "br-kurtarici-isa-heykeli": {
+  "atla": "OSM'de bina olarak çizilmemiş (heykel)"
+ },
+ "au-flinders-street-gari": {
+  "atla": "OSM aramasında yalnızca istasyon noktası bulundu, bina eşleşmedi"
+ },
+ "fr-eyfel-kulesi": {
+  "ayak": true
+ },
+ "kz-bayterek-kulesi": {
+  "atla": "OSM'de yalnızca tepedeki küre çizilmiş, gövde yok"
+ }
+}

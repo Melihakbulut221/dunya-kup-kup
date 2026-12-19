@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dünya küp küp</title>
+<meta name="description" content="197 ülkenin önemli yapılarının voxel modelleri; her küp bir metre. Biçim ve yükseklikler OpenStreetMap verisinden otomatik üretilir.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Yerleşim: solda yapı listesi, sağda 3B sahne, sahnenin altında boydan boya ölçü şeridi. */
+  --zemin: #e8ecf1;
+  --panel: #f7f8fa;
+  --murekkep: #1b2330;
+  --soluk: #566273;
+  --cizgi: #d2d9e2;
+  --vurgu: #c8102e;
+  --gok-ust: #b7d0e8;
+  --gok-alt: #eef3f7;
+  --isik: 1;
+  --f-baslik: 'IBM Plex Sans Condensed', 'Arial Narrow', sans-serif;
+  --f-govde: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-sayi: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --zemin: #11151b; --panel: #181e27; --murekkep: #e6eaf0; --soluk: #97a3b3; --cizgi: #2a3340;
+    --vurgu: #ff6b7d; --gok-ust: #0f1a2b; --gok-alt: #2a3a52; --isik: 0.82;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --zemin: #11151b; --panel: #181e27; --murekkep: #e6eaf0; --soluk: #97a3b3; --cizgi: #2a3340;
+  --vurgu: #ff6b7d; --gok-ust: #0f1a2b; --gok-alt: #2a3a52; --isik: 0.82;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  background: var(--zemin); color: var(--murekkep);
+  font: 400 15px/1.45 var(--f-govde);
+  display: grid; grid-template-columns: 292px minmax(0, 1fr);
+}
+aside {
+  background: var(--panel); border-right: 1px solid var(--cizgi);
+  display: flex; flex-direction: column; min-height: 0;
+}
+header { padding: 20px 20px 14px; border-bottom: 1px solid var(--cizgi); }
+#ara { width: 100%; margin-top: 12px; padding: 8px 10px; font: inherit; color: inherit; background: var(--zemin); border: 1px solid var(--cizgi); border-radius: 6px; }
+#ara:focus-visible { outline: 2px solid var(--vurgu); outline-offset: 1px; }
+h1 { font: 600 26px/1.1 var(--f-baslik); margin: 0; letter-spacing: 0.01em; text-wrap: balance; }
+.olcek { margin: 8px 0 0; font: 500 12px/1.3 var(--f-sayi); color: var(--soluk); display: flex; align-items: center; gap: 8px; }
+.olcek i { width: 11px; height: 11px; background: var(--vurgu); display: inline-block; }
+#liste { overflow-y: auto; padding: 10px 10px 20px; display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+.grup { display: flex; flex-direction: column; gap: 2px; }
+.grup h2 { font: 600 11px/1.2 var(--f-govde); letter-spacing: 0.08em; text-transform: uppercase; color: var(--soluk); margin: 6px 10px 4px; }
+.yapi {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
+  width: 100%; padding: 7px 10px; border: 0; border-left: 3px solid transparent; border-radius: 0 6px 6px 0;
+  background: none; color: inherit; font: inherit; text-align: left; cursor: pointer;
+}
+.ulke > summary { display: flex; align-items: baseline; gap: 8px; padding: 6px 10px; cursor: pointer; border-radius: 6px; list-style: none; }
+.ulke > summary::-webkit-details-marker { display: none; }
+.ulke > summary:hover { background: color-mix(in srgb, var(--murekkep) 7%, transparent); }
+.ulke > summary:focus-visible { outline: 2px solid var(--vurgu); outline-offset: -2px; }
+.ulke > summary .ad { flex: 1; min-width: 0; }
+.ulke > summary .boy { font: 400 12px/1 var(--f-sayi); color: var(--soluk); }
+.ulke[open] > summary { font-weight: 600; }
+.ulke .yapi { padding-left: 34px; font-size: 14px; }
+.ulke .bayrak { width: 18px; flex: none; }
+.yapi.baglanti { text-decoration: none; color: var(--vurgu); }
+.hakkinda { border-top: 1px solid var(--cizgi); padding: 10px 20px 12px; font-size: 12.5px; color: var(--soluk); flex: none; }
+.hakkinda summary { cursor: pointer; font-weight: 500; color: var(--murekkep); }
+.hakkinda p { margin: 8px 0 0; }
+.hakkinda a { color: inherit; text-decoration-color: var(--vurgu); }
+.hakkinda .sayi { font-family: var(--f-sayi); }
+.grup[hidden], .ulke[hidden], .yapi[hidden] { display: none; }
+.yapi:hover { background: color-mix(in srgb, var(--murekkep) 7%, transparent); }
+.yapi:focus-visible, .arac button:focus-visible, #sahne:focus-visible { outline: 2px solid var(--vurgu); outline-offset: 2px; }
+.yapi[aria-current="true"] { border-left-color: var(--vurgu); background: color-mix(in srgb, var(--vurgu) 10%, transparent); font-weight: 600; }
+.yapi .boy { font: 400 12px/1 var(--f-sayi); color: var(--soluk); font-variant-numeric: tabular-nums; white-space: nowrap; }
+main { min-width: 0; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+.sahne-kutu { position: relative; min-height: 0; background: linear-gradient(var(--gok-ust), var(--gok-alt) 78%); overflow: hidden; }
+#sahne { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+#sahne:active { cursor: grabbing; }
+.kart {
+  background: var(--panel); border-top: 1px solid var(--cizgi);
+  padding: 12px 20px 14px; display: grid; grid-template-columns: minmax(200px, 1.1fr) minmax(0, 2fr); gap: 6px 28px; align-items: start;
+}
+.kart .bas { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.kart h3 { font: 600 22px/1.15 var(--f-baslik); margin: 0; text-wrap: balance; }
+.kart .ayrinti { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.kart dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; font-size: 13px; }
+.kart dt { color: var(--soluk); }
+.kart dd { margin: 0; }
+.kart dt[hidden], .kart dd[hidden] { display: none; }
+.kart dd a { color: inherit; text-decoration-color: var(--vurgu); text-underline-offset: 2px; }
+.kart dd a:hover { color: var(--vurgu); }
+#k-tahmin { color: var(--soluk); }
+.kart dd.sayi { font-family: var(--f-sayi); font-variant-numeric: tabular-nums; }
+.kart p { margin: 0; font-size: 13px; color: var(--soluk); max-width: 68ch; }
+#k-rozet { font: 500 11px/1 var(--f-sayi); padding: 4px 7px; border-radius: 4px; border: 1px solid var(--cizgi); }
+#k-rozet[data-tur="tahmin"] { border-style: dashed; }
+.arac { position: absolute; top: 14px; right: 16px; display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.arac button {
+  font: 500 13px/1 var(--f-govde); color: var(--murekkep); background: var(--panel);
+  border: 1px solid var(--cizgi); border-radius: 6px; padding: 8px 11px; cursor: pointer;
+}
+.arac button[aria-pressed="true"] { border-color: var(--vurgu); color: var(--vurgu); }
+.ipucu { position: absolute; left: 16px; bottom: 12px; margin: 0; font: 400 11px/1.4 var(--f-sayi); color: var(--soluk); pointer-events: none; }
+#durum {
+  position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%);
+  background: var(--panel); border: 1px solid var(--cizgi); border-radius: 8px; padding: 10px 14px; font: 500 13px/1.3 var(--f-sayi);
+}
+#durum[hidden] { display: none; }
+@media (max-width: 760px) {
+  body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  aside { border-right: 0; border-bottom: 1px solid var(--cizgi); }
+  header { padding: 12px 16px 10px; }
+  h1 { font-size: 21px; }
+  #ara { margin-top: 8px; }
+  #liste { max-height: 26vh; padding: 6px 8px 10px; gap: 8px; }
+  .hakkinda { padding: 6px 16px 8px; }
+  .hakkinda[open] { max-height: 30vh; overflow-y: auto; }
+  .kart { grid-template-columns: minmax(0, 1fr); padding: 10px 16px 12px; }
+  .kart h3 { font-size: 19px; }
+  .kart p, .ipucu, #k-tahmin-b, #k-tahmin { display: none; }
+}
+</style>
+</head>
+<body>
+<aside>
+  <header>
+    <h1>Dünya küp küp</h1>
+    <p class="olcek"><i></i>1 küp = 1 metre · <span id="sayac"></span></p>
+    <input id="ara" type="search" placeholder="Ülke ya da yapı ara" aria-label="Ülke ya da yapı ara" autocomplete="off">
+  </header>
+  <nav id="liste" aria-label="Ülkeler ve yapılar"></nav>
+  <details class="hakkinda">
+    <summary>Nasıl üretildi?</summary>
+    <p>Her yapının taban çizimi, 3B parçaları, yükseklik ve çatı etiketleri OpenStreetMap'ten alındı; küpler bu veriden otomatik dizilir. Yükseklik etiketi olmayan yerde Wikidata, o da yoksa kat sayısı ya da varsayım kullanılır.</p>
+    <p><b>OSM 3B modeli:</b> gönüllüler yapıyı parça parça yükseklikleriyle çizmiş. <b>Çizim + yükseklik:</b> tek gövde, yüksekliği etiketli. <b>Yükseklik tahmin:</b> en az bir yükseklik varsayım; listede <span class="sayi">~</span> ile gösterilir.</p>
+    <p>Arazi eğimi, heykel ayrıntısı ve süsleme yoktur. Veri gönüllü girişidir; hatalı olabilir.</p>
+    <p>Veri: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap katkıcıları</a> (ODbL) · <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> (CC0)</p>
+  </details>
+</aside>
+<main>
+  <div class="sahne-kutu">
+    <canvas id="sahne" tabindex="0" aria-label="Seçili yapının üç boyutlu voxel modeli. Ok tuşları döndürür, artı ve eksi yakınlaştırır."></canvas>
+    <div class="arac">
+      <button type="button" id="dondur" aria-pressed="true">Otomatik döndür</button>
+      <button type="button" id="sifirla">Görünümü sıfırla</button>
+      <button type="button" id="rastgele">Rastgele yapı</button>
+    </div>
+    <p class="ipucu">Sürükle: döndür · Shift + sürükle: kaydır · Tekerlek: yaklaş · Zemindeki her kare 10 m</p>
+    <div id="durum" role="status">Küpler diziliyor…</div>
+  </div>
+  <section class="kart" aria-live="polite">
+    <div class="bas">
+      <h3 id="k-ad">&nbsp;</h3>
+      <span id="k-rozet" data-tur="kesin"></span>
+    </div>
+    <div class="ayrinti">
+      <dl>
+        <dt>Gerçek</dt><dd id="k-gercek"></dd>
+        <dt>Model</dt><dd id="k-model" class="sayi"></dd>
+        <dt>Hacim</dt><dd id="k-kup" class="sayi"></dd>
+        <dt id="k-kaynak-b">Kaynak</dt><dd id="k-kaynak"></dd>
+        <dt id="k-tahmin-b" hidden>Not</dt><dd id="k-tahmin" hidden></dd>
+      </dl>
+      <p id="k-not"></p>
+    </div>
+  </section>
+</main>
+<script src="engine.js"></script>
+<script src="uretec.js"></script>
+<script src="veri/dizin.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,764 @@
+# Biçim:  KOD|Ülke adı|Kıta   ardından her satır:  Görünen ad = Nominatim sorgusu
+# 193 BM üyesi + Vatikan, Filistin, Kosova, Tayvan
+
+AL|Arnavutluk|Avrupa
+Ethem Bey Camii (Tiran) = Et'hem Bey Mosque, Tirana
+Tiran Piramidi = Piramida, Tirana
+AD|Andorra|Avrupa
+Casa de la Vall = Casa de la Vall, Andorra la Vella
+Sant Esteve Kilisesi = Església de Sant Esteve, Andorra la Vella
+AT|Avusturya|Avrupa
+Hohensalzburg Kalesi = Festung Hohensalzburg, Salzburg
+Altın Çatı (Innsbruck) = Goldenes Dachl, Innsbruck
+Graz Saat Kulesi = Uhrturm, Graz
+BY|Belarus|Avrupa
+Belarus Millî Kütüphanesi = National Library of Belarus, Minsk
+Mir Kalesi = Mir Castle, Belarus
+BE|Belçika|Avrupa
+Atomium = Atomium, Brussels
+Brüksel Belediye Sarayı = Hôtel de Ville de Bruxelles, Grand-Place
+Brugge Çan Kulesi = Belfort, Brugge
+BA|Bosna Hersek|Avrupa
+Mostar Köprüsü = Stari most, Mostar
+Gazi Hüsrev Bey Camii = Gazi Husrev-begova džamija, Sarajevo
+Saraybosna Belediye Binası (Vijećnica) = Vijećnica, Sarajevo
+BG|Bulgaristan|Avrupa
+Aleksandr Nevski Katedrali = Alexander Nevsky Cathedral, Sofia
+Rila Manastırı Kilisesi = Rila Monastery, Bulgaria
+HR|Hırvatistan|Avrupa
+Pula Arenası = Arena, Pula
+Zagreb Katedrali = Zagrebačka katedrala, Zagreb
+Aziz Markos Kilisesi (Zagreb) = Crkva sv. Marka, Zagreb
+CY|Kıbrıs|Avrupa
+Selimiye Camii (Lefkoşa) = Selimiye Camii, Nicosia
+Kolossi Kalesi = Kolossi Castle, Cyprus
+Girne Kalesi = Kyrenia Castle
+CZ|Çekya|Avrupa
+Aziz Vitus Katedrali = Katedrála svatého Víta, Praha
+Týn Meryem Ana Kilisesi = Chrám Matky Boží před Týnem, Praha
+Barut Kulesi = Prašná brána, Praha
+DK|Danimarka|Avrupa
+Rosenborg Şatosu = Rosenborg Slot, København
+Kronborg Şatosu = Kronborg Slot, Helsingør
+Yuvarlak Kule = Rundetårn, København
+EE|Estonya|Avrupa
+Aleksandr Nevski Katedrali (Tallinn) = Aleksander Nevski katedraal, Tallinn
+Toompea Şatosu = Toompea loss, Tallinn
+Tallinn Belediye Binası = Tallinna raekoda
+FI|Finlandiya|Avrupa
+Helsinki Katedrali = Helsingin tuomiokirkko
+Uspenski Katedrali = Uspenskin katedraali, Helsinki
+Olavinlinna Kalesi = Olavinlinna, Savonlinna
+FR|Fransa|Avrupa
+Eyfel Kulesi = Tour Eiffel, Paris
+Zafer Takı = Arc de Triomphe, Place Charles de Gaulle, Paris
+Notre-Dame Katedrali = Cathédrale Notre-Dame de Paris
+Sacré-Cœur Bazilikası = Basilique du Sacré-Cœur, Montmartre, Paris
+Mont-Saint-Michel Manastırı = Abbaye du Mont-Saint-Michel
+Panthéon = Panthéon, Paris
+DE|Almanya|Avrupa
+Brandenburg Kapısı = Brandenburger Tor, Berlin
+Köln Katedrali = Kölner Dom
+Neuschwanstein Şatosu = Schloss Neuschwanstein
+Reichstag Binası = Reichstagsgebäude, Berlin
+Berlin Televizyon Kulesi = Berliner Fernsehturm
+Frauenkirche (Dresden) = Frauenkirche, Dresden
+GR|Yunanistan|Avrupa
+Parthenon = Parthenon, Athens
+Beyaz Kule (Selanik) = White Tower, Thessaloniki
+Erechtheion = Erechtheion, Athens
+HU|Macaristan|Avrupa
+Macaristan Parlamento Binası = Országház, Budapest
+Aziz İştvan Bazilikası = Szent István-bazilika, Budapest
+Balıkçı Tabyası = Halászbástya, Budapest
+IS|İzlanda|Avrupa
+Hallgrímskirkja = Hallgrímskirkja, Reykjavík
+Harpa Konser Salonu = Harpa, Reykjavík
+IE|İrlanda|Avrupa
+Aziz Patrick Katedrali = St Patrick's Cathedral, Dublin
+Gümrük Binası (Dublin) = Custom House, Dublin
+Cashel Kayası = Rock of Cashel
+IT|İtalya|Avrupa
+Kolezyum = Colosseo, Roma
+Pisa Kulesi = Torre di Pisa
+Milano Katedrali = Duomo di Milano
+Floransa Katedrali = Cattedrale di Santa Maria del Fiore, Firenze
+Pantheon = Pantheon, Roma
+San Marco Bazilikası = Basilica di San Marco, Venezia
+Castel Sant'Angelo = Castel Sant'Angelo, Roma
+XK|Kosova|Avrupa
+Kosova Millî Kütüphanesi = Biblioteka Kombëtare e Kosovës, Prishtina
+Rahibe Teresa Katedrali = Katedralja Nëna Tereze, Prishtina
+LV|Letonya|Avrupa
+Karabaşlılar Evi = Melngalvju nams, Rīga
+Riga Katedrali = Rīgas Doms
+Özgürlük Anıtı (Riga) = Brīvības piemineklis, Rīga
+LI|Lihtenştayn|Avrupa
+Vaduz Şatosu = Schloss Vaduz
+Vaduz Katedrali = Kathedrale St. Florin, Vaduz
+LT|Litvanya|Avrupa
+Gediminas Kulesi = Gedimino pilies bokštas, Vilnius
+Vilnius Katedrali = Vilniaus arkikatedra
+Trakai Ada Kalesi = Trakų salos pilis
+LU|Lüksemburg|Avrupa
+Büyük Dük Sarayı = Palais Grand-Ducal, Luxembourg
+Notre-Dame Katedrali (Lüksemburg) = Cathédrale Notre-Dame, Luxembourg
+MT|Malta|Avrupa
+Aziz Yuhanna Eş Katedrali = St John's Co-Cathedral, Valletta
+Mosta Rotundası = Rotunda of Mosta
+MD|Moldova|Avrupa
+Doğuş Katedrali (Kişinev) = Catedrala Nașterea Domnului, Chișinău
+Zafer Takı (Kişinev) = Arcul de Triumf, Chișinău
+MC|Monako|Avrupa
+Monte Carlo Kumarhanesi = Casino de Monte-Carlo
+Prens Sarayı = Palais Princier de Monaco
+ME|Karadağ|Avrupa
+İsa'nın Dirilişi Katedrali (Podgorica) = Saborni hram Hristovog vaskrsenja, Podgorica
+Aziz Trifon Katedrali (Kotor) = Katedrala Svetog Tripuna, Kotor
+NL|Hollanda|Avrupa
+Rijksmuseum = Rijksmuseum, Amsterdam
+Amsterdam Kraliyet Sarayı = Koninklijk Paleis, Dam, Amsterdam
+Dom Kulesi (Utrecht) = Domtoren, Utrecht
+MK|Kuzey Makedonya|Avrupa
+Kaneo Aziz Yuhanna Kilisesi (Ohri) = Church of St. John at Kaneo, Ohrid
+Aziz Kliment Kilisesi (Üsküp) = Соборен храм Свети Климент Охридски, Skopje
+NO|Norveç|Avrupa
+Oslo Opera Binası = Operahuset, Oslo
+Nidaros Katedrali = Nidarosdomen, Trondheim
+Borgund Ahşap Kilisesi = Borgund stavkirke
+PL|Polonya|Avrupa
+Kültür ve Bilim Sarayı = Pałac Kultury i Nauki, Warszawa
+Aziz Meryem Bazilikası (Krakov) = Bazylika Mariacka, Kraków
+Wawel Katedrali = Katedra Wawelska, Kraków
+Malbork Kalesi = Zamek w Malborku
+PT|Portekiz|Avrupa
+Belém Kulesi = Torre de Belém, Lisboa
+Jerónimos Manastırı = Mosteiro dos Jerónimos, Lisboa
+Pena Sarayı = Palácio Nacional da Pena, Sintra
+RO|Romanya|Avrupa
+Parlamento Sarayı = Palatul Parlamentului, București
+Bran Şatosu = Castelul Bran
+Peleș Şatosu = Castelul Peleș, Sinaia
+RU|Rusya|Avrupa
+Aziz Vasil Katedrali = Собор Василия Блаженного, Москва
+Spasskaya Kulesi = Спасская башня, Москва
+Aziz İshak Katedrali = Исаакиевский собор, Санкт-Петербург
+Kan Üzerindeki Kurtarıcı Kilisesi = Спас на Крови, Санкт-Петербург
+Moskova Devlet Üniversitesi Ana Binası = Главное здание МГУ, Москва
+Kurtarıcı İsa Katedrali = Храм Христа Спасителя, Москва
+SM|San Marino|Avrupa
+Guaita Kulesi = Guaita, San Marino
+Palazzo Pubblico = Palazzo Pubblico, San Marino
+RS|Sırbistan|Avrupa
+Aziz Sava Katedrali = Храм Светог Саве, Београд
+Sırbistan Millî Meclisi = Дом Народне скупштине, Београд
+SK|Slovakya|Avrupa
+Bratislava Kalesi = Bratislavský hrad
+Aziz Elisabeth Katedrali (Košice) = Dóm svätej Alžbety, Košice
+SI|Slovenya|Avrupa
+Bled Adası Kilisesi = Cerkev Marijinega vnebovzetja, Bled
+Ljubljana Kalesi = Ljubljanski grad
+ES|İspanya|Avrupa
+Sagrada Família = Basílica de la Sagrada Família, Barcelona
+Sevilla Katedrali = Catedral de Sevilla
+Kurtuba Camii-Katedrali = Mezquita-Catedral de Córdoba
+Madrid Kraliyet Sarayı = Palacio Real de Madrid
+Guggenheim Müzesi (Bilbao) = Museo Guggenheim Bilbao
+Segovia Alcázar'ı = Alcázar de Segovia
+SE|İsveç|Avrupa
+Stockholm Belediye Sarayı = Stockholms stadshus
+Stockholm Kraliyet Sarayı = Kungliga slottet, Stockholm
+Turning Torso = Turning Torso, Malmö
+CH|İsviçre|Avrupa
+Federal Saray (Bern) = Bundeshaus, Bern
+Chillon Şatosu = Château de Chillon
+Grossmünster (Zürih) = Grossmünster, Zürich
+UA|Ukrayna|Avrupa
+Ayasofya Katedrali (Kiev) = Софійський собор, Київ
+Anavatan Anıtı (Kiev) = Батьківщина-Мати, Київ
+Lviv Opera Binası = Львівський національний академічний театр опери та балету
+GB|Birleşik Krallık|Avrupa
+Westminster Sarayı ve Big Ben = Palace of Westminster, London
+Tower Bridge = Tower Bridge, London
+St Paul Katedrali = St Paul's Cathedral, London
+Buckingham Sarayı = Buckingham Palace, London
+The Shard = The Shard, London
+Londra Kulesi (Beyaz Kule) = White Tower, Tower of London
+VA|Vatikan|Avrupa
+Aziz Petrus Bazilikası = Basilica di San Pietro, Città del Vaticano
+
+AF|Afganistan|Asya
+Hazreti Ali Türbesi (Mezar-ı Şerif) = Shrine of Hazrat Ali, Mazar-i-Sharif
+Darülaman Sarayı = Darul Aman Palace, Kabul
+AM|Ermenistan|Asya
+Eçmiyazin Katedrali = Etchmiadzin Cathedral, Vagharshapat
+Garni Tapınağı = Garni Temple, Armenia
+Kaskad (Erivan) = Cascade, Yerevan
+AZ|Azerbaycan|Asya
+Alev Kuleleri = Flame Towers, Baku
+Kız Kalesi (Bakü) = Qız qalası, Bakı
+Haydar Aliyev Merkezi = Heydər Əliyev Mərkəzi, Bakı
+BH|Bahreyn|Asya
+Bahreyn Dünya Ticaret Merkezi = Bahrain World Trade Center, Manama
+Fatih Ulu Camii = Al Fateh Grand Mosque, Manama
+BD|Bangladeş|Asya
+Ulusal Meclis Binası = Jatiya Sangsad Bhaban, Dhaka
+Ahsan Manzil = Ahsan Manzil, Dhaka
+BT|Butan|Asya
+Tashichho Dzong = Tashichho Dzong, Thimphu
+Punakha Dzong = Punakha Dzong
+BN|Brunei|Asya
+Ömer Ali Seyfeddin Camii = Omar Ali Saifuddien Mosque, Bandar Seri Begawan
+KH|Kamboçya|Asya
+Angkor Wat = Angkor Wat, Siem Reap
+Bağımsızlık Anıtı (Phnom Penh) = Independence Monument, Phnom Penh
+CN|Çin|Asya
+Cennet Tapınağı (Hasat Duası Salonu) = 祈年殿, 北京
+Yüce Uyum Salonu (Yasak Şehir) = 太和殿, 北京
+Doğu İncisi Kulesi = 东方明珠广播电视塔, 上海
+Şanghay Kulesi = 上海中心大厦
+Potala Sarayı = 布达拉宫, 拉萨
+Kanton Kulesi = 广州塔
+Büyük Yaban Kazı Pagodası = 大雁塔, 西安
+GE|Gürcistan|Asya
+Tiflis Kutsal Üçlü Katedrali = Holy Trinity Cathedral of Tbilisi
+Svetitskhoveli Katedrali = Svetitskhoveli Cathedral, Mtskheta
+IN|Hindistan|Asya
+Tac Mahal = Taj Mahal, Agra
+Hindistan Kapısı = India Gate, New Delhi
+Kutub Minar = Qutub Minar, Delhi
+Hindistan Geçidi (Mumbai) = Gateway of India, Mumbai
+Lotus Tapınağı = Lotus Temple, New Delhi
+Çarminar = Charminar, Hyderabad
+Hava Mahal = Hawa Mahal, Jaipur
+ID|Endonezya|Asya
+Borobudur = Candi Borobudur
+Ulusal Anıt (Monas) = Monumen Nasional, Jakarta
+Prambanan (Şiva Tapınağı) = Candi Prambanan
+IR|İran|Asya
+Azadi Kulesi = Azadi Tower, Tehran
+Milad Kulesi = Milad Tower, Tehran
+Şah Camii (İsfahan) = Shah Mosque, Isfahan
+Şeyh Lütfullah Camii = Sheikh Lotfollah Mosque, Isfahan
+IQ|Irak|Asya
+Samarra Ulu Camii Minaresi (Malviye) = Malwiya Minaret, Samarra
+Şehitler Anıtı (Bağdat) = Al-Shaheed Monument, Baghdad
+İmam Ali Türbesi (Necef) = Imam Ali Shrine, Najaf
+IL|İsrail|Asya
+Knesset = Knesset, Jerusalem
+Azrieli Merkezi = Azrieli Center, Tel Aviv
+Bab Türbesi (Hayfa) = Shrine of the Báb, Haifa
+JP|Japonya|Asya
+Tokyo Kulesi = 東京タワー
+Tokyo Skytree = 東京スカイツリー
+Himeji Kalesi = 姫路城 大天守
+Kinkaku-ji (Altın Köşk) = 金閣寺 舎利殿, 京都
+Osaka Kalesi = 大阪城 天守閣
+Tōdai-ji Büyük Buda Salonu = 東大寺 大仏殿, 奈良
+JO|Ürdün|Asya
+Kral I. Abdullah Camii = King Abdullah I Mosque, Amman
+Roma Tiyatrosu (Amman) = Roman Theatre, Amman
+Herkül Tapınağı (Amman) = Temple of Hercules, Amman
+KZ|Kazakistan|Asya
+Bayterek Kulesi = Байтерек, Астана
+Han Şatır = Хан Шатыр, Астана
+Hoca Ahmed Yesevi Türbesi = Mausoleum of Khoja Ahmed Yasawi, Turkistan
+Barış ve Uzlaşma Sarayı = Palace of Peace and Reconciliation, Astana
+KW|Kuveyt|Asya
+Kuveyt Kuleleri = Kuwait Towers
+El Hamra Kulesi = Al Hamra Tower, Kuwait City
+Kuveyt Ulu Camii = Grand Mosque, Kuwait City
+KG|Kırgızistan|Asya
+Burana Kulesi = Burana Tower, Kyrgyzstan
+Devlet Tarih Müzesi (Bişkek) = State History Museum, Bishkek
+LA|Laos|Asya
+Pha That Luang = Pha That Luang, Vientiane
+Patuxai = Patuxai, Vientiane
+LB|Lübnan|Asya
+Muhammed el-Emin Camii = Mohammad Al-Amin Mosque, Beirut
+Baküs Tapınağı (Baalbek) = Temple of Bacchus, Baalbek
+MY|Malezya|Asya
+Petronas İkiz Kuleleri = Petronas Twin Towers, Kuala Lumpur
+Kuala Lumpur Kulesi = Menara Kuala Lumpur
+Sultan Abdül Samed Binası = Bangunan Sultan Abdul Samad, Kuala Lumpur
+MV|Maldivler|Asya
+İslam Merkezi (Malé) = Islamic Centre, Malé
+Eski Cuma Camii (Hukuru Miskiy) = Hukuru Miskiy, Malé
+MN|Moğolistan|Asya
+Gandantegchinlen Manastırı = Gandantegchinlen Monastery, Ulaanbaatar
+Cengiz Han Atlı Heykeli = Chinggis Khaan Statue Complex, Tsonjin Boldog
+Hükümet Sarayı (Ulan Batur) = Government Palace, Ulaanbaatar
+MM|Myanmar|Asya
+Shwedagon Pagodası = Shwedagon Pagoda, Yangon
+Ananda Tapınağı (Bagan) = Ananda Temple, Bagan
+NP|Nepal|Asya
+Boudhanath Stupası = Boudhanath Stupa, Kathmandu
+Swayambhunath = Swayambhunath Stupa, Kathmandu
+KP|Kuzey Kore|Asya
+Cuçe Kulesi = Juche Tower, Pyongyang
+Ryugyong Oteli = Ryugyong Hotel, Pyongyang
+Zafer Takı (Pyongyang) = Arch of Triumph, Pyongyang
+OM|Umman|Asya
+Sultan Kabus Ulu Camii = Sultan Qaboos Grand Mosque, Muscat
+Maskat Kraliyet Opera Binası = Royal Opera House Muscat
+Nizva Kalesi = Nizwa Fort
+PK|Pakistan|Asya
+Faysal Camii = Faisal Mosque, Islamabad
+Badşahi Camii = Badshahi Mosque, Lahore
+Minar-ı Pakistan = Minar-e-Pakistan, Lahore
+Kaid-i Azam Türbesi = Mazar-e-Quaid, Karachi
+PS|Filistin|Asya
+Doğuş Kilisesi (Beytüllahim) = Church of the Nativity, Bethlehem
+Kubbetü's-Sahra (Doğu Kudüs) = Dome of the Rock, Jerusalem
+PH|Filipinler|Asya
+San Agustin Kilisesi (Manila) = San Agustin Church, Intramuros, Manila
+Manila Katedrali = Manila Cathedral, Intramuros
+Rizal Anıtı = Rizal Monument, Manila
+QA|Katar|Asya
+İslam Sanatları Müzesi = Museum of Islamic Art, Doha
+Aspire Kulesi = Aspire Tower, Doha
+Katar Ulusal Müzesi = National Museum of Qatar, Doha
+SA|Suudi Arabistan|Asya
+Kâbe = Kaaba, Mecca
+Abraj Al Bait (Saat Kulesi) = Abraj Al Bait, Mecca
+Kingdom Centre = Kingdom Centre, Riyadh
+SG|Singapur|Asya
+Marina Bay Sands = Marina Bay Sands, Singapore
+Esplanade Tiyatroları = Esplanade - Theatres on the Bay, Singapore
+Singapur Ulusal Galerisi = National Gallery Singapore
+KR|Güney Kore|Asya
+Gyeongbokgung Geunjeongjeon = 근정전, 경복궁, 서울
+N Seul Kulesi = N서울타워
+Lotte World Tower = 롯데월드타워, 서울
+Sungnyemun (Namdaemun) = 숭례문, 서울
+LK|Sri Lanka|Asya
+Diş Tapınağı (Kandy) = Temple of the Tooth, Kandy
+Lotus Kulesi (Kolombo) = Lotus Tower, Colombo
+Ruwanwelisaya Stupası = Ruwanwelisaya, Anuradhapura
+SY|Suriye|Asya
+Emevi Camii (Şam) = Umayyad Mosque, Damascus
+Krak des Chevaliers = Krak des Chevaliers, Syria
+TW|Tayvan|Asya
+Taipei 101 = 台北101
+Çan Kay-şek Anıt Salonu = 中正紀念堂, 台北
+TJ|Tacikistan|Asya
+Milletler Sarayı (Duşanbe) = Palace of Nations, Dushanbe
+İsmail Samani Anıtı = Ismoil Somoni Monument, Dushanbe
+TH|Tayland|Asya
+Wat Arun = Wat Arun, Bangkok
+Zümrüt Buda Tapınağı (Wat Phra Kaew) = Wat Phra Kaew, Bangkok
+Chakri Maha Prasat (Büyük Saray) = Chakri Maha Prasat Throne Hall, Bangkok
+Beyaz Tapınak (Wat Rong Khun) = Wat Rong Khun, Chiang Rai
+TL|Doğu Timor|Asya
+Cristo Rei (Dili) = Cristo Rei, Dili
+Hükümet Sarayı (Dili) = Palácio do Governo, Dili
+TR|Türkiye|Asya
+Ayasofya = Ayasofya, Fatih, İstanbul
+Sultanahmet Camii = Sultanahmet Camii, İstanbul
+Galata Kulesi = Galata Kulesi, İstanbul
+Kız Kulesi = Kız Kulesi, Üsküdar
+Anıtkabir = Anıtkabir, Ankara
+Selimiye Camii (Edirne) = Selimiye Camii, Edirne
+Süleymaniye Camii = Süleymaniye Camii, İstanbul
+Celsus Kütüphanesi (Efes) = Celsus Kütüphanesi, Efes
+TM|Türkmenistan|Asya
+Tarafsızlık Anıtı = Neutrality Monument, Ashgabat
+Türkmenbaşı Ruhi Camii = Türkmenbaşy Ruhy Metjidi
+Alem Kültür Merkezi = Alem Cultural and Entertainment Center, Ashgabat
+AE|Birleşik Arap Emirlikleri|Asya
+Burj Khalifa = Burj Khalifa, Dubai
+Burj Al Arab = Burj Al Arab, Dubai
+Şeyh Zayed Ulu Camii = Sheikh Zayed Grand Mosque, Abu Dhabi
+Gelecek Müzesi = Museum of the Future, Dubai
+UZ|Özbekistan|Asya
+Şirdar Medresesi (Registan) = Sher-Dor Madrasah, Samarkand
+Uluğ Bey Medresesi (Registan) = Ulugh Beg Madrasah, Samarkand
+Gur-ı Emir (Timur Türbesi) = Gur-e-Amir, Samarkand
+Kalan Minaresi (Buhara) = Kalon Minaret, Bukhara
+VN|Vietnam|Asya
+Ho Chi Minh Mozolesi = Lăng Chủ tịch Hồ Chí Minh, Hà Nội
+Landmark 81 = Landmark 81, Ho Chi Minh City
+Saygon Notre-Dame Bazilikası = Nhà thờ Đức Bà Sài Gòn
+YE|Yemen|Asya
+Darü'l-Hacer (Kaya Sarayı) = Dar al-Hajar, Yemen
+Salih Camii (Sana) = Al Saleh Mosque, Sana'a
+
+DZ|Cezayir|Afrika
+Şehitler Anıtı (Makam eş-Şehid) = Maqam Echahid, Alger
+Cezayir Ulu Camii = Djamaâ el Djazaïr, Alger
+Afrika Meryem Ana Bazilikası = Notre-Dame d'Afrique, Alger
+AO|Angola|Afrika
+Agostinho Neto Anıt Mezarı = Memorial Dr. António Agostinho Neto, Luanda
+São Miguel Kalesi = Fortaleza de São Miguel, Luanda
+BJ|Benin|Afrika
+Dönüşü Olmayan Kapı (Ouidah) = Porte du Non Retour, Ouidah
+Cotonou Katedrali = Cathédrale Notre-Dame de Miséricorde, Cotonou
+BW|Botsvana|Afrika
+Üç Reis Anıtı = Three Dikgosi Monument, Gaborone
+Millî Meclis (Gaborone) = National Assembly, Gaborone
+iTowers (Gaborone) = iTowers, Gaborone
+Botsvana Ulusal Müzesi = Botswana National Museum
+BF|Burkina Faso|Afrika
+Ulusal Kahramanlar Anıtı = Monument des Héros Nationaux, Ouagadougou
+Bobo-Dioulasso Ulu Camii = Grande Mosquée de Bobo-Dioulasso
+Ouagadougou Katedrali = Cathédrale de l'Immaculée-Conception, Ouagadougou
+BI|Burundi|Afrika
+Regina Mundi Katedrali = Cathédrale Regina Mundi, Bujumbura
+CV|Yeşil Burun|Afrika
+Praia Katedrali = Pró-Catedral Nossa Senhora da Graça, Praia
+Dona Maria Pia Feneri = Farol de Dona Maria Pia, Praia
+CM|Kamerun|Afrika
+Yeniden Birleşme Anıtı = Monument de la Réunification, Yaoundé
+Marie-Reine-des-Apôtres Bazilikası = Basilique Marie-Reine-des-Apôtres, Yaoundé
+CF|Orta Afrika Cumhuriyeti|Afrika
+Bangui Katedrali = Cathédrale Notre-Dame, Bangui
+TD|Çad|Afrika
+N'Djamena Ulu Camii = Grande Mosquée, N'Djamena
+N'Djamena Katedrali = Cathédrale Notre-Dame-de-la-Paix, N'Djamena
+KM|Komorlar|Afrika
+Eski Cuma Camii (Moroni) = Ancienne mosquée du Vendredi, Moroni
+CG|Kongo Cumhuriyeti|Afrika
+Sainte-Anne Bazilikası = Basilique Sainte-Anne-du-Congo, Brazzaville
+Nabemba Kulesi = Tour Nabemba, Brazzaville
+CD|Kongo Demokratik Cumhuriyeti|Afrika
+Limete Kulesi = Tour de l'Échangeur, Limete, Kinshasa
+Halk Sarayı (Kinşasa) = Palais du Peuple, Kinshasa
+CI|Fildişi Sahili|Afrika
+Barış Meryem Ana Bazilikası = Basilique Notre-Dame de la Paix, Yamoussoukro
+Aziz Paul Katedrali (Abidjan) = Cathédrale Saint-Paul, Abidjan
+DJ|Cibuti|Afrika
+Hamudi Camii = Mosquée Hamoudi, Djibouti
+Halk Sarayı (Cibuti) = Palais du Peuple, Djibouti
+EG|Mısır|Afrika
+Keops Piramidi = Great Pyramid of Giza
+Kefren Piramidi = Pyramid of Khafre, Giza
+Büyük Sfenks = Great Sphinx of Giza
+Kahire Kulesi = Cairo Tower
+Ebu Simbel Büyük Tapınağı = Abu Simbel Great Temple
+Mehmed Ali Paşa Camii = Mosque of Muhammad Ali, Cairo Citadel
+Kayıtbay Kalesi (İskenderiye) = Citadel of Qaitbay, Alexandria
+GQ|Ekvator Ginesi|Afrika
+Santa Isabel Katedrali (Malabo) = Catedral de Santa Isabel, Malabo
+Mongomo Bazilikası = Basílica de la Inmaculada Concepción, Mongomo
+ER|Eritre|Afrika
+Fiat Tagliero Binası = Fiat Tagliero, Asmara
+Tesbih Meryem Ana Kilisesi (Asmara) = Church of Our Lady of the Rosary, Asmara
+SZ|Esvatini|Afrika
+Kral II. Sobhuza Anıt Parkı = King Sobhuza II Memorial Park, Lobamba
+Parlamento Binası (Lobamba) = Parliament of Eswatini, Lobamba
+Somhlolo Ulusal Stadyumu = Somhlolo National Stadium
+ET|Etiyopya|Afrika
+Aziz Giyorgis Kilisesi (Lalibela) = Bete Giyorgis, Lalibela
+Fasilides Şatosu (Gondar) = Fasilides Castle, Gondar
+Aksum Dikilitaşı = Obelisk of Axum
+Kutsal Üçlü Katedrali (Addis Ababa) = Holy Trinity Cathedral, Addis Ababa
+GA|Gabon|Afrika
+Aziz Michel Kilisesi (Nkembo) = Église Saint-Michel de Nkembo, Libreville
+Sainte-Marie Katedrali = Cathédrale Sainte-Marie, Libreville
+GM|Gambiya|Afrika
+Arch 22 = Arch 22, Banjul
+Kral Fahd Camii = King Fahad Mosque, Banjul
+GH|Gana|Afrika
+Bağımsızlık Kemeri (Kara Yıldız Kapısı) = Black Star Gate, Accra
+Kwame Nkrumah Anıt Mezarı = Kwame Nkrumah Mausoleum, Accra
+Cape Coast Kalesi = Cape Coast Castle
+Elmina Kalesi = Elmina Castle
+GN|Gine|Afrika
+Konakri Ulu Camii = Grande Mosquée de Conakry
+Sainte-Marie Katedrali (Konakri) = Cathédrale Sainte-Marie, Conakry
+GW|Gine-Bissau|Afrika
+Bissau Katedrali = Catedral de Nossa Senhora da Candelária, Bissau
+Amura Kalesi = Fortaleza de São José da Amura, Bissau
+Başkanlık Sarayı (Bissau) = Palácio da Presidência, Bissau
+KE|Kenya|Afrika
+Kenyatta Uluslararası Kongre Merkezi = Kenyatta International Convention Centre, Nairobi
+Fort Jesus (Mombasa) = Fort Jesus, Mombasa
+Cemaat Camii (Nairobi) = Jamia Mosque, Nairobi
+LS|Lesotho|Afrika
+Basotho Şapkası Binası = Basotho Hat, Maseru
+Zafer Meryem Ana Katedrali = Our Lady of Victories Cathedral, Maseru
+LR|Liberya|Afrika
+Yüzüncü Yıl Pavyonu = Centennial Pavilion, Monrovia
+Capitol Binası (Monrovia) = Capitol Building, Monrovia
+LY|Libya|Afrika
+Marcus Aurelius Takı (Trablus) = Arch of Marcus Aurelius, Tripoli
+Kızıl Saray (Trablus) = Red Castle, Tripoli
+MG|Madagaskar|Afrika
+Kraliçe Sarayı (Manjakamiadana) = Rova Manjakamiadana, Antananarivo
+Andafiavaratra Sarayı = Palais d'Andafiavaratra, Antananarivo
+MW|Malavi|Afrika
+Kamuzu Banda Anıt Mezarı = Kamuzu Mausoleum, Lilongwe
+Parlamento Binası (Lilongwe) = Parliament Building, Lilongwe
+Bingu Ulusal Stadyumu = Bingu National Stadium
+Aziz Mikail Kilisesi (Blantyre) = St Michael and All Angels Church, Blantyre
+ML|Mali|Afrika
+Djenné Ulu Camii = Grande Mosquée de Djenné
+Djinguereber Camii (Timbuktu) = Djinguereber Mosque, Timbuktu
+Bamako Ulu Camii = Grande Mosquée de Bamako
+MR|Moritanya|Afrika
+Suudi Camii (Nuakşot) = Mosquée Saoudienne, Nouakchott
+Şinkit Camii = Chinguetti Mosque
+MU|Mauritius|Afrika
+Adelaide Kalesi = Fort Adelaide, Port Louis
+Cuma Camii (Port Louis) = Jummah Mosque, Port Louis
+MA|Fas|Afrika
+II. Hasan Camii = Mosquée Hassan II, Casablanca
+Kutubiye Camii = Koutoubia, Marrakech
+Hasan Kulesi (Rabat) = Tour Hassan, Rabat
+MZ|Mozambik|Afrika
+Maputo Merkez Garı = Estação Central dos CFM, Maputo
+Maputo Katedrali = Catedral de Nossa Senhora da Imaculada Conceição, Maputo
+Maputo Kalesi = Fortaleza de Maputo
+NA|Namibya|Afrika
+Christuskirche (Windhoek) = Christuskirche, Windhoek
+Bağımsızlık Anıt Müzesi = Independence Memorial Museum, Windhoek
+Tintenpalast = Tintenpalast, Windhoek
+NE|Nijer|Afrika
+Niamey Ulu Camii = Grande Mosquée de Niamey
+Agadez Camii = Mosquée d'Agadez
+NG|Nijerya|Afrika
+Abuja Millî Camii = Abuja National Mosque
+Ulusal Hristiyan Merkezi = National Christian Centre, Abuja
+Ulusal Tiyatro (Lagos) = National Theatre, Lagos
+Lagos İsa Katedrali = Cathedral Church of Christ, Lagos
+RW|Ruanda|Afrika
+Kigali Kongre Merkezi = Kigali Convention Centre
+Soykırım Anıtı (Kigali) = Kigali Genocide Memorial
+ST|São Tomé ve Príncipe|Afrika
+São Tomé Katedrali = Sé Catedral de São Tomé
+São Sebastião Kalesi = Forte de São Sebastião, São Tomé
+SN|Senegal|Afrika
+Afrika Rönesansı Anıtı = Monument de la Renaissance Africaine, Dakar
+Touba Ulu Camii = Grande Mosquée de Touba
+Köleler Evi (Gorée) = Maison des Esclaves, Gorée
+SC|Seyşeller|Afrika
+Victoria Saat Kulesi = Clock Tower, Victoria, Seychelles
+Aziz Paul Katedrali (Victoria) = St. Paul's Cathedral, Victoria
+Vinayagar Hindu Tapınağı (Victoria) = Arul Mihu Navasakthi Vinayagar Temple
+Seyşeller Ulusal Tarih Müzesi = National Museum of History, Victoria
+SL|Sierra Leone|Afrika
+St. George Katedrali (Freetown) = St. George's Cathedral, Freetown
+Devlet Konağı (Freetown) = State House, Freetown
+SO|Somali|Afrika
+İslami Dayanışma Camii = Mosque of Islamic Solidarity, Mogadishu
+Arba'a Rukun Camii = Arba'a Rukun Mosque, Mogadishu
+ZA|Güney Afrika|Afrika
+Union Binaları = Union Buildings, Pretoria
+Voortrekker Anıtı = Voortrekker Monument, Pretoria
+Ümit Burnu Kalesi = Castle of Good Hope, Cape Town
+Ponte City = Ponte City Apartments, Johannesburg
+SS|Güney Sudan|Afrika
+John Garang Anıt Mezarı = John Garang Mausoleum, Juba
+All Saints Katedrali (Juba) = All Saints Cathedral, Juba
+SD|Sudan|Afrika
+Nileyn Camii = Al-Nilin Mosque, Omdurman
+Mehdi Türbesi = Mahdi's Tomb, Omdurman
+Corinthia Oteli (Hartum) = Corinthia Hotel Khartoum
+TZ|Tanzanya|Afrika
+Harikalar Evi (Zanzibar) = House of Wonders, Stone Town, Zanzibar
+Eski Kale (Zanzibar) = Old Fort, Stone Town, Zanzibar
+Azania Front Lutheran Kilisesi = Azania Front Lutheran Church, Dar es Salaam
+TG|Togo|Afrika
+Bağımsızlık Anıtı (Lomé) = Monument de l'Indépendance, Lomé
+Sacré-Cœur Katedrali (Lomé) = Cathédrale du Sacré-Cœur, Lomé
+TN|Tunus|Afrika
+El Cem Amfitiyatrosu = Amphithéâtre d'El Jem
+Kayrevan Ulu Camii = Grande Mosquée de Kairouan
+Zeytune Camii = Mosquée Zitouna, Tunis
+UG|Uganda|Afrika
+Uganda Millî Camii = Uganda National Mosque, Kampala
+Bahai Mabedi (Kampala) = Baháʼí House of Worship, Kampala
+Namirembe Katedrali = Namirembe Cathedral, Kampala
+ZM|Zambiya|Afrika
+Kutsal Haç Katedrali (Lusaka) = Cathedral of the Holy Cross, Lusaka
+Findeco House = Findeco House, Lusaka
+ZW|Zimbabve|Afrika
+Büyük Zimbabve (Büyük Avlu) = Great Enclosure, Great Zimbabwe
+Eastgate Merkezi (Harare) = Eastgate Centre, Harare
+Ulusal Kahramanlar Anıtı (Harare) = National Heroes Acre, Harare
+
+AG|Antigua ve Barbuda|Kuzey Amerika
+St. John Katedrali = St. John's Cathedral, St. John's, Antigua
+BS|Bahamalar|Kuzey Amerika
+Atlantis Paradise Island = The Royal at Atlantis, Paradise Island
+Parlamento Binası (Nassau) = Parliament House, Nassau
+Fincastle Kalesi = Fort Fincastle, Nassau
+BB|Barbados|Kuzey Amerika
+Parlamento Binaları (Bridgetown) = Parliament Buildings, Bridgetown
+St. Michael Katedrali = St. Michael's Cathedral, Bridgetown
+BZ|Belize|Kuzey Amerika
+El Castillo (Xunantunich) = El Castillo, Xunantunich
+St. John Katedrali (Belize City) = St. John's Cathedral, Belize City
+CA|Kanada|Kuzey Amerika
+CN Kulesi = CN Tower, Toronto
+Parlamento Tepesi (Merkez Blok) = Centre Block, Parliament Hill, Ottawa
+Château Frontenac = Château Frontenac, Québec
+Notre-Dame Bazilikası (Montréal) = Basilique Notre-Dame de Montréal
+CR|Kosta Rika|Kuzey Amerika
+Kosta Rika Ulusal Tiyatrosu = Teatro Nacional de Costa Rica, San José
+Los Ángeles Bazilikası (Cartago) = Basílica de Nuestra Señora de los Ángeles, Cartago
+CU|Küba|Kuzey Amerika
+Capitolio (Havana) = Capitolio Nacional, La Habana
+Morro Kalesi = Castillo de los Tres Reyes del Morro, La Habana
+José Martí Anıtı = Memorial José Martí, La Habana
+DM|Dominika|Kuzey Amerika
+Roseau Katedrali = Our Lady of Fair Haven Cathedral, Roseau
+Fort Shirley = Fort Shirley
+Hükûmet Binası (Roseau) = Government Headquarters, Roseau
+DO|Dominik Cumhuriyeti|Kuzey Amerika
+Amerika'nın İlk Katedrali = Catedral Primada de América, Santo Domingo
+Kolomb Feneri = Faro a Colón, Santo Domingo
+Kolomb Alcázar'ı = Alcázar de Colón, Santo Domingo
+SV|El Salvador|Kuzey Amerika
+San Salvador Katedrali = Catedral Metropolitana de San Salvador
+Ulusal Saray (San Salvador) = Palacio Nacional, San Salvador
+GD|Grenada|Kuzey Amerika
+Fort Frederick = Fort Frederick, Richmond Hill
+Fort George = Fort George, St. George's, Grenada
+St. George Katedrali (Grenada) = Cathedral of the Immaculate Conception, St. George's, Grenada
+Grenada Parlamento Binası = Houses of Parliament, St. George's
+GT|Guatemala|Kuzey Amerika
+Tikal I. Tapınak = Templo I, Tikal
+Ulusal Kültür Sarayı = Palacio Nacional de la Cultura, Guatemala
+Santa Catalina Kemeri (Antigua) = Arco de Santa Catalina, Antigua Guatemala
+HT|Haiti|Kuzey Amerika
+Laferrière Kalesi = Citadelle Laferrière
+Sans-Souci Sarayı = Palais Sans-Souci, Milot
+HN|Honduras|Kuzey Amerika
+Tegucigalpa Katedrali = Catedral de San Miguel Arcángel, Tegucigalpa
+Suyapa Bazilikası = Basílica de Suyapa, Tegucigalpa
+JM|Jamaika|Kuzey Amerika
+Devon House = Devon House, Kingston
+Rose Hall = Rose Hall Great House, Montego Bay
+MX|Meksika|Kuzey Amerika
+Güneş Piramidi (Teotihuacan) = Pirámide del Sol, Teotihuacán
+Kukulkan Piramidi (Chichén Itzá) = Templo de Kukulkán, Chichén Itzá
+Güzel Sanatlar Sarayı = Palacio de Bellas Artes, Ciudad de México
+Meksiko Metropolitan Katedrali = Catedral Metropolitana, Ciudad de México
+Bağımsızlık Meleği = Ángel de la Independencia, Ciudad de México
+NI|Nikaragua|Kuzey Amerika
+León Katedrali = Catedral de León, Nicaragua
+Eski Managua Katedrali = Antigua Catedral de Managua
+Granada Katedrali = Catedral de Granada, Nicaragua
+PA|Panama|Kuzey Amerika
+Biomuseo = Biomuseo, Panamá
+Panama Metropolitan Katedrali = Catedral Metropolitana, Casco Viejo, Panamá
+F&F Tower = F&F Tower, Panamá
+KN|Saint Kitts ve Nevis|Kuzey Amerika
+Brimstone Hill Kalesi = Brimstone Hill Fortress, Saint Kitts
+Basseterre Eş Katedrali = Immaculate Conception Co-Cathedral, Basseterre
+Aziz George Anglikan Kilisesi (Basseterre) = St. George's Anglican Church, Basseterre
+LC|Saint Lucia|Kuzey Amerika
+Castries Katedrali = Cathedral Basilica of the Immaculate Conception, Castries
+VC|Saint Vincent ve Grenadinler|Kuzey Amerika
+St. Mary Katedrali (Kingstown) = St. Mary's Cathedral of the Assumption, Kingstown
+Fort Charlotte = Fort Charlotte, Kingstown
+TT|Trinidad ve Tobago|Kuzey Amerika
+Kırmızı Ev (Parlamento) = Red House, Port of Spain
+Queen's Royal College = Queen's Royal College, Port of Spain
+US|Amerika Birleşik Devletleri|Kuzey Amerika
+Özgürlük Heykeli = Statue of Liberty, New York
+Empire State Binası = Empire State Building, New York
+ABD Kongre Binası (Capitol) = United States Capitol, Washington
+Beyaz Saray = White House, Washington
+Washington Anıtı = Washington Monument, Washington
+Lincoln Anıtı = Lincoln Memorial, Washington
+Space Needle = Space Needle, Seattle
+Gateway Arch = Gateway Arch, St. Louis
+One World Trade Center = One World Trade Center, New York
+
+AR|Arjantin|Güney Amerika
+Buenos Aires Dikilitaşı = Obelisco de Buenos Aires
+Casa Rosada = Casa Rosada, Buenos Aires
+Ulusal Kongre Sarayı = Palacio del Congreso de la Nación Argentina, Buenos Aires
+Colón Tiyatrosu = Teatro Colón, Buenos Aires
+BO|Bolivya|Güney Amerika
+San Francisco Bazilikası (La Paz) = Basílica de San Francisco, La Paz
+Özgürlük Evi (Sucre) = Casa de la Libertad, Sucre
+La Paz Katedrali = Catedral Metropolitana Nuestra Señora de La Paz
+BR|Brezilya|Güney Amerika
+Kurtarıcı İsa Heykeli = Cristo Redentor, Rio de Janeiro
+Ulusal Kongre (Brasília) = Congresso Nacional, Brasília
+Brasília Katedrali = Catedral Metropolitana de Brasília
+Amazonas Tiyatrosu = Teatro Amazonas, Manaus
+São Paulo Sanat Müzesi (MASP) = Museu de Arte de São Paulo
+CL|Şili|Güney Amerika
+La Moneda Sarayı = Palacio de La Moneda, Santiago
+Gran Torre Santiago = Gran Torre Santiago
+Santiago Metropolitan Katedrali = Catedral Metropolitana de Santiago
+CO|Kolombiya|Güney Amerika
+Las Lajas Mabedi = Santuario de Las Lajas, Ipiales
+San Felipe de Barajas Kalesi = Castillo San Felipe de Barajas, Cartagena
+Kolombiya Baş Katedrali = Catedral Primada de Colombia, Bogotá
+Colpatria Kulesi = Torre Colpatria, Bogotá
+EC|Ekvador|Güney Amerika
+Ulusal Adak Bazilikası = Basílica del Voto Nacional, Quito
+Dünyanın Ortası Anıtı = Monumento a la Mitad del Mundo
+GY|Guyana|Güney Amerika
+St. George Katedrali (Georgetown) = St. George's Cathedral, Georgetown, Guyana
+Stabroek Pazarı = Stabroek Market, Georgetown
+PY|Paraguay|Güney Amerika
+Kahramanlar Ulusal Panteonu = Panteón Nacional de los Héroes, Asunción
+López Sarayı = Palacio de los López, Asunción
+PE|Peru|Güney Amerika
+Lima Katedrali = Catedral de Lima
+Cusco Katedrali = Catedral del Cusco
+Qorikancha (Santo Domingo Manastırı) = Qorikancha, Cusco
+SR|Surinam|Güney Amerika
+Aziz Petrus ve Pavlus Katedrali = Sint-Petrus-en-Pauluskathedraal, Paramaribo
+Başkanlık Sarayı (Paramaribo) = Presidentieel Paleis, Paramaribo
+Zeelandia Kalesi = Fort Zeelandia, Paramaribo
+UY|Uruguay|Güney Amerika
+Salvo Sarayı = Palacio Salvo, Montevideo
+Yasama Sarayı = Palacio Legislativo, Montevideo
+Solís Tiyatrosu = Teatro Solís, Montevideo
+VE|Venezuela|Güney Amerika
+Ulusal Panteon (Karakas) = Panteón Nacional, Caracas
+Parque Central Kuleleri = Parque Central, Caracas
+Federal Capitol = Capitolio Federal, Caracas
+
+AU|Avustralya|Okyanusya
+Sidney Opera Binası = Sydney Opera House
+Sidney Kulesi = Sydney Tower
+Parlamento Binası (Canberra) = Parliament House, Canberra
+Kraliyet Sergi Sarayı (Melbourne) = Royal Exhibition Building, Melbourne
+Flinders Street Garı = Flinders Street Station, Melbourne
+FJ|Fiji|Okyanusya
+Sri Siva Subramaniya Tapınağı = Sri Siva Subramaniya Temple, Nadi
+Hükümet Binaları (Suva) = Government Buildings, Suva
+KI|Kiribati|Okyanusya
+Parlamento Binası (Ambo) = Maneaba ni Maungatabu, Ambo, Tarawa
+Kutsal Kalp Katedrali (Tarawa) = Sacred Heart Cathedral, Teaoraereke, Tarawa
+MH|Marshall Adaları|Okyanusya
+Capitol Binası (Majuro) = Capitol Building, Majuro
+FM|Mikronezya|Okyanusya
+Kongre Binası (Palikir) = FSM Congress, Palikir
+Kolonia Alman Çan Kulesi = German Bell Tower, Kolonia, Pohnpei
+Nan Madol = Nan Madol
+NR|Nauru|Okyanusya
+Parlamento Binası (Nauru) = Parliament House, Yaren, Nauru
+NZ|Yeni Zelanda|Okyanusya
+Sky Tower = Sky Tower, Auckland
+Arı Kovanı (Parlamento) = Beehive, Wellington
+Auckland Savaş Anıtı Müzesi = Auckland War Memorial Museum
+Dunedin Garı = Dunedin Railway Station
+PW|Palau|Okyanusya
+Ulusal Capitol (Ngerulmud) = Palau National Capitol, Ngerulmud
+Belau Ulusal Müzesi = Belau National Museum
+PG|Papua Yeni Gine|Okyanusya
+Ulusal Parlamento Binası = National Parliament House, Port Moresby
+WS|Samoa|Okyanusya
+Meryem Ana Katedrali (Apia) = Immaculate Conception Cathedral, Apia
+Robert Louis Stevenson Müzesi = Robert Louis Stevenson Museum, Vailima
+SB|Solomon Adaları|Okyanusya
+Ulusal Parlamento (Honiara) = National Parliament, Honiara
+Kutsal Haç Katedrali (Honiara) = Holy Cross Cathedral, Honiara
+TO|Tonga|Okyanusya
+Kraliyet Sarayı (Nukuʻalofa) = Royal Palace, Nukuʻalofa
+Haʻamonga ʻa Maui = Haʻamonga ʻa Maui, Tonga
+TV|Tuvalu|Okyanusya
+Hükümet Binası (Funafuti) = Government Building, Vaiaku, Funafuti
+Vaiaku Lagi Oteli = Funafuti Lagoon Hotel
+Fetu Ao Lima Kilisesi = Fetu Ao Lima
+VU|Vanuatu|Okyanusya
+Parlamento Binası (Port Vila) = Parliament House, Port Vila

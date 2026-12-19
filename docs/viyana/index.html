@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viyana küp küp</title>
+<meta name="claude:search" content="Viyana'nın ünlü yapılarının voxel modelleri; her küp bir metreye karşılık gelir. Soldaki listeden bir yapı seçilir, üç boyutlu sahne fareyle döndürülür ve yakınlaştırılır. Alttaki şeritte gerçek ölçüler, modelin ölçüsü, küp sayısı, ölçülerin kaynağı (OpenStreetMap bina çizimleri ve yayımlanmış rakamlar) ve tahmin olarak kalan kısımlar yazar. Bitişik komşu binalar soluk renkte çizilir. Tüm yapılar aynı ölçekte yan yana da gösterilir. Voxel şehir maketi, 3B mimari karşılaştırma.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Yerleşim: solda yapı listesi, sağda 3B sahne, sahnenin altında boydan boya ölçü şeridi. */
+  --zemin: #e8ecf1;
+  --panel: #f7f8fa;
+  --murekkep: #1b2330;
+  --soluk: #566273;
+  --cizgi: #d2d9e2;
+  --vurgu: #c8102e;
+  --gok-ust: #b7d0e8;
+  --gok-alt: #eef3f7;
+  --isik: 1;
+  --f-baslik: 'IBM Plex Sans Condensed', 'Arial Narrow', sans-serif;
+  --f-govde: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-sayi: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --zemin: #11151b; --panel: #181e27; --murekkep: #e6eaf0; --soluk: #97a3b3; --cizgi: #2a3340;
+    --vurgu: #ff6b7d; --gok-ust: #0f1a2b; --gok-alt: #2a3a52; --isik: 0.82;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --zemin: #11151b; --panel: #181e27; --murekkep: #e6eaf0; --soluk: #97a3b3; --cizgi: #2a3340;
+  --vurgu: #ff6b7d; --gok-ust: #0f1a2b; --gok-alt: #2a3a52; --isik: 0.82;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  background: var(--zemin); color: var(--murekkep);
+  font: 400 15px/1.45 var(--f-govde);
+  display: grid; grid-template-columns: 292px minmax(0, 1fr);
+}
+aside {
+  background: var(--panel); border-right: 1px solid var(--cizgi);
+  display: flex; flex-direction: column; min-height: 0;
+}
+header { padding: 20px 20px 14px; border-bottom: 1px solid var(--cizgi); }
+h1 { font: 600 26px/1.1 var(--f-baslik); margin: 0; letter-spacing: 0.01em; text-wrap: balance; }
+.olcek { margin: 8px 0 0; font: 500 12px/1.3 var(--f-sayi); color: var(--soluk); display: flex; align-items: center; gap: 8px; }
+.olcek i { width: 11px; height: 11px; background: var(--vurgu); display: inline-block; }
+#liste { overflow-y: auto; padding: 10px 10px 20px; display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+.grup { display: flex; flex-direction: column; gap: 2px; }
+.grup h2 { font: 600 11px/1.2 var(--f-govde); letter-spacing: 0.08em; text-transform: uppercase; color: var(--soluk); margin: 6px 10px 4px; }
+.yapi {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
+  width: 100%; padding: 7px 10px; border: 0; border-left: 3px solid transparent; border-radius: 0 6px 6px 0;
+  background: none; color: inherit; font: inherit; text-align: left; cursor: pointer;
+}
+.yapi:hover { background: color-mix(in srgb, var(--murekkep) 7%, transparent); }
+.yapi:focus-visible, .arac button:focus-visible, #sahne:focus-visible { outline: 2px solid var(--vurgu); outline-offset: 2px; }
+.yapi[aria-current="true"] { border-left-color: var(--vurgu); background: color-mix(in srgb, var(--vurgu) 10%, transparent); font-weight: 600; }
+.yapi .boy { font: 400 12px/1 var(--f-sayi); color: var(--soluk); font-variant-numeric: tabular-nums; white-space: nowrap; }
+main { min-width: 0; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+.sahne-kutu { position: relative; min-height: 0; background: linear-gradient(var(--gok-ust), var(--gok-alt) 78%); overflow: hidden; }
+#sahne { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+#sahne:active { cursor: grabbing; }
+.kart {
+  background: var(--panel); border-top: 1px solid var(--cizgi);
+  padding: 12px 20px 14px; display: grid; grid-template-columns: minmax(200px, 1.1fr) minmax(0, 2fr); gap: 6px 28px; align-items: start;
+}
+.kart .bas { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.kart h3 { font: 600 22px/1.15 var(--f-baslik); margin: 0; text-wrap: balance; }
+.kart .ayrinti { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.kart dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; font-size: 13px; }
+.kart dt { color: var(--soluk); }
+.kart dd { margin: 0; }
+.kart dt[hidden], .kart dd[hidden] { display: none; }
+.kart dd a { color: inherit; text-decoration-color: var(--vurgu); text-underline-offset: 2px; }
+.kart dd a:hover { color: var(--vurgu); }
+#k-tahmin { color: var(--soluk); }
+.kart dd.sayi { font-family: var(--f-sayi); font-variant-numeric: tabular-nums; }
+.kart p { margin: 0; font-size: 13px; color: var(--soluk); max-width: 68ch; }
+#k-rozet { font: 500 11px/1 var(--f-sayi); padding: 4px 7px; border-radius: 4px; border: 1px solid var(--cizgi); }
+#k-rozet[data-tur="tahmin"] { border-style: dashed; }
+.arac { position: absolute; top: 14px; right: 16px; display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.arac button {
+  font: 500 13px/1 var(--f-govde); color: var(--murekkep); background: var(--panel);
+  border: 1px solid var(--cizgi); border-radius: 6px; padding: 8px 11px; cursor: pointer;
+}
+.arac button[aria-pressed="true"] { border-color: var(--vurgu); color: var(--vurgu); }
+.ipucu { position: absolute; left: 16px; bottom: 12px; margin: 0; font: 400 11px/1.4 var(--f-sayi); color: var(--soluk); pointer-events: none; }
+#durum {
+  position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%);
+  background: var(--panel); border: 1px solid var(--cizgi); border-radius: 8px; padding: 10px 14px; font: 500 13px/1.3 var(--f-sayi);
+}
+#durum[hidden] { display: none; }
+@media (max-width: 760px) {
+  body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  aside { border-right: 0; border-bottom: 1px solid var(--cizgi); }
+  header { padding: 12px 16px 8px; border-bottom: 0; }
+  h1 { font-size: 21px; }
+  #liste { flex-direction: row; overflow: auto hidden; padding: 4px 16px 12px; gap: 14px; }
+  .grup { flex-direction: row; align-items: center; gap: 4px; flex: none; }
+  .grup h2 { margin: 0 4px 0 0; white-space: nowrap; }
+  .yapi { width: auto; white-space: nowrap; border-left: 0; border-bottom: 3px solid transparent; border-radius: 6px 6px 0 0; }
+  .yapi[aria-current="true"] { border-bottom-color: var(--vurgu); }
+  .kart { grid-template-columns: minmax(0, 1fr); padding: 10px 16px 12px; }
+  .kart h3 { font-size: 19px; }
+  .kart p, .ipucu, #k-tahmin-b, #k-tahmin { display: none; }
+}
+.geri { display: inline-block; margin-bottom: 8px; font: 500 12px/1.2 var(--f-sayi); color: var(--soluk); text-decoration: none; }
+.geri:hover { color: var(--vurgu); }
+</style>
+</head>
+<body>
+<aside>
+  <header>
+    <a class="geri" href="../index.html">← Dünya küp küp</a>
+    <h1>Viyana küp küp</h1>
+    <p class="olcek"><i></i>1 küp = 1 metre</p>
+  </header>
+  <nav id="liste" aria-label="Yapılar"></nav>
+</aside>
+<main>
+  <div class="sahne-kutu">
+    <canvas id="sahne" tabindex="0" aria-label="Seçili yapının üç boyutlu voxel modeli. Ok tuşları döndürür, artı ve eksi yakınlaştırır."></canvas>
+    <div class="arac">
+      <button type="button" id="dondur" aria-pressed="true">Otomatik döndür</button>
+      <button type="button" id="sifirla">Görünümü sıfırla</button>
+    </div>
+    <p class="ipucu">Sürükle: döndür · Shift + sürükle: kaydır · Tekerlek: yaklaş · Zemindeki her kare 10 m</p>
+    <div id="durum" role="status">Küpler diziliyor…</div>
+  </div>
+  <section class="kart" aria-live="polite">
+    <div class="bas">
+      <h3 id="k-ad">Stephansdom</h3>
+      <span id="k-rozet" data-tur="kesin"></span>
+    </div>
+    <div class="ayrinti">
+      <dl>
+        <dt>Gerçek</dt><dd id="k-gercek"></dd>
+        <dt>Model</dt><dd id="k-model" class="sayi"></dd>
+        <dt>Hacim</dt><dd id="k-kup" class="sayi"></dd>
+        <dt id="k-kaynak-b" hidden>Kaynak</dt><dd id="k-kaynak" hidden></dd>
+        <dt id="k-tahmin-b" hidden>Tahmin</dt><dd id="k-tahmin" hidden></dd>
+      </dl>
+      <p id="k-not"></p>
+    </div>
+  </section>
+</main>
+<script src="engine.js"></script>
+<script src="models.js"></script>
+<script src="komsu.js"></script>
+<script src="models2.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
