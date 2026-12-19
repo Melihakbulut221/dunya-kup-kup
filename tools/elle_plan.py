@@ -63,6 +63,34 @@ T = cerceve(en[1], tum)
 print("özgürlük", yon(T))
 cikti["ozgurluk"] = dict(kale=[[T(p) for p in r] for r in ana],
                          parca=[dict(id=o["id"], h=d.metre(o["t"].get("height")), a=d.metre(o["t"].get("min_height")) or 0, ad=o["t"].get("name") or "", b=o["t"].get("building") or "", g=[T(p) for p in o["g"]]) for o in og])
+# ---- Eyfel Kulesi: taban karesine hizalı, merkez (0,0); parçalar yükseklik etiketleriyle
+v, ana, og, _ = yukle("fr-eyfel-kulesi")
+kare = next(o for o in og if o["id"] == v["osm"])["g"]
+th, w, dd, mc = d.enKucukKutu(kare)
+c, s_ = math.cos(-th), math.sin(-th)
+T = lambda p: (round((p[0] - mc[0]) * c - (p[1] - mc[1]) * s_, 2), round((p[0] - mc[0]) * s_ + (p[1] - mc[1]) * c, 2))
+print("eyfel taban %.1f × %.1f" % (w, dd), "kuzey=(%+.2f,%+.2f)" % tuple((T((mc[0], mc[1] + 100))[i]) / 100 for i in (0, 1)))
+cikti["eyfel"] = dict(parca=[dict(id=o["id"], ad=o["t"].get("name") or "", a=d.metre(o["t"].get("min_height")) or 0, h=d.metre(o["t"].get("height")), s=o["t"].get("roof:shape") or "", g=[T(p) for p in o["g"]])
+                             for o in og if o["t"].get("building:part") or o["id"] == v["osm"]])
+# ---- Kurtarıcı İsa: şapel (kaide) çizimine hizalı; heykelin baktığı yön (seyir terasının olduğu yan) küçük z
+cf = os.path.join(KOK, "cache", "elle_cristo_harita.json")
+if os.path.exists(cf):
+    CE = json.load(open(cf))["elements"]; N = {e["id"]: (e["lon"], e["lat"]) for e in CE if e["type"] == "node"}
+    la, lo = -22.9519173, -43.2104585; kx = 111320 * math.cos(math.radians(la)); ky = 110574   # OSM'deki heykel noktası (node/4919986733)
+    M = lambda p: ((p[0] - lo) * kx, (p[1] - la) * ky)
+    yol = {e["id"]: e for e in CE if e["type"] == "way"}
+    hal = lambda i: [M(N[n]) for n in yol[i]["nodes"][:-1]]
+    sapel = hal(105667349); teras = hal(141708228)
+    th, w, dd, mc = d.enKucukKutu(sapel); tm = d.merkez(teras); en = None
+    for k in range(4):   # küçük z terasın ağırlık merkezine baksın
+        a = th + k * math.pi / 2; c, s_ = math.cos(-a), math.sin(-a)
+        Tk = lambda p, c=c, s_=s_: (round((p[0] - mc[0]) * c - (p[1] - mc[1]) * s_, 2), round((p[0] - mc[0]) * s_ + (p[1] - mc[1]) * c, 2))
+        if en is None or Tk(tm)[1] < en[0]: en = (Tk(tm)[1], Tk, a)
+    T = en[1]
+    print("cristo şapel %.1f × %.1f" % (w, dd), "ön yön (pusula) %.0f°" % ((math.degrees(math.atan2(*[-(T((100, 0))[1]) / 100, -(T((0, 100))[1]) / 100])) + 360) % 360), "heykel noktası", T((0, 0)))
+    bas = [dict(g=[T(M(N[n])) for n in e["nodes"]], yon=(e.get("tags") or {}).get("incline") or "") for e in CE if e["type"] == "way" and (e.get("tags") or {}).get("highway") == "steps"]
+    yap = [dict(h=d.metre(e["tags"].get("height")), ele=d.metre(e["tags"].get("ele")), ad=e["tags"].get("name") or "", g=[T(M(N[n])) for n in e["nodes"][:-1]]) for e in CE if e["type"] == "way" and (e.get("tags") or {}).get("building")]
+    cikti["cristo"] = dict(sapel=[T(p) for p in sapel], teras=[T(p) for p in teras], nokta=T((0, 0)), basamak=bas, yapi=yap)
 hedef = sys.argv[1] if len(sys.argv) > 1 else os.path.join(KOK, "..", "docs", "elle_plan.js")
 open(hedef, "w", encoding="utf-8").write("// OpenStreetMap çizimlerinden üretildi (tools/elle_plan.py). © OpenStreetMap katkıcıları, ODbL.\nconst ELLE_PLAN = " + json.dumps(cikti, separators=(",", ":")) + ";\n")
 print(hedef, os.path.getsize(hedef), "bayt")

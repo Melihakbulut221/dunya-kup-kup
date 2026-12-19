@@ -13,7 +13,7 @@ o da yoksa kat sayısı ya da tür varsayımı kullanılır ve kartta belirtilir
 | Çizim + yükseklik etiketi | Tek gövde; yüksekliği OSM ya da Wikidata'dan |
 | Yükseklik tahmin | En az bir yükseklik kat sayısından ya da varsayımdan |
 
-İki yapı elle modellendi (`docs/elle.js`): Sidney Opera Binası ve Özgürlük Heykeli. Planları `tools/elle_plan.py` ile
+Dört yapı elle modellendi (`docs/elle.js`): Sidney Opera Binası, Özgürlük Heykeli, Eyfel Kulesi ve Kurtarıcı İsa Heykeli. Planları `tools/elle_plan.py` ile
 OpenStreetMap çizimlerinden çıkarılır (`docs/elle_plan.js`); yükseklikler yayımlanmış ölçülerden, tahmin edilenler kartta yazılıdır.
 
 Avusturya altındaki Viyana seti (`docs/viyana/`) ayrı: 27 yapı elle modellendi.

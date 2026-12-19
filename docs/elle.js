@@ -257,4 +257,158 @@ const ELLE = {};
       aciklama: 'Fort Wood yıldızı, teraslar ve merdivenler OpenStreetMap çizimlerinden; kaide ve heykel yayımlanmış ölçülere göre elle kuruldu.',
     },
   };
+  /* ================= Eyfel Kulesi =================
+     Çerçeve: taban karesine hizalı, merkez (0,0); kule dört yönde simetrik.
+     Kafes: her ayağın dört köşe kirişi, yüzlerinde çapraz bağlar ve yatay kuşaklar (1 küp kalınlığında). */
+  const EYF = {
+    h: 330,                                                               // anten ucu (2022'den beri)
+    dis: [[0, 62.45], [57.63, 30.5], [115.73, 17.5], [276.13, 6.5]],         // gövdenin dış yarı genişliği (yükseklik, m)
+    bosluk: [[0, 37.12], [57.63, 15], [115.73, 7], [170, 0]],                // iki ayak arasındaki açıklığın yarısı
+    kat: [57, 115, 276],                                                  // kat döşemeleri (57,63 / 115,73 / 276,13 m)
+    katYari: [35, 20, 9],                                                 // kat platformlarının yarı genişliği
+    kemer: { tepe: 39, R: 37 },                                           // süs kemeri: tepe yüksekliği ve yarıçap
+    kiris: [50, 110],                                                     // kat altı kafes kirişlerinin altı
+  };
+  const araLog = (N, y) => { for (let i = 1; i < N.length; i++) if (y <= N[i][0] || i === N.length - 1) { const t = (y - N[i - 1][0]) / (N[i][0] - N[i - 1][0]); return N[i - 1][1] * Math.pow(N[i][1] / N[i - 1][1], t); } };
+  const araDog = (N, y) => { for (let i = 1; i < N.length; i++) if (y <= N[i][0] || i === N.length - 1) { const t = Math.min(1, (y - N[i - 1][0]) / (N[i][0] - N[i - 1][0])); return N[i - 1][1] + (N[i][1] - N[i - 1][1]) * t; } };
+  function kurEyfel() {
+    const pay = 12, Y = 62 + pay, W = 2 * Y, D = 2 * Y, H = EYF.h + 1;
+    const v = new Vox(W, H, D, Y, Y);
+    const DEMIR = [0x7a6741, 0x86734a, 0x937f54], DOSEME = 0x5b4f40, TAS = 0xcfc6b0, CAM = 0x3a3f42, KOSK = 0x7c4a3c, ANTEN = 0x9b9a94;
+    const renk = (y) => DEMIR[y < 58 ? 0 : y < 116 ? 1 : 2];
+    const hc = (s, u) => (s > 0 ? u : -u - 1);
+    /* Sekiz katlı simetri: (u, w) yarı düzlem koordinatları, dört çeyrek ve köşegen yansıması. */
+    const koy = (u, y, w, c) => {
+      for (const sx of [1, -1]) for (const sz of [1, -1]) {
+        const a = hc(sx, u), b = hc(sz, w), k = c == null ? renk(y) : c;
+        v.set(a, y, b, ton(k, a, y, b)); v.set(hc(sx, w), y, hc(sz, u), ton(k, b, y, a));
+      }
+    };
+    const dis = (y) => Math.round(araLog(EYF.dis, y + 0.5)) - 1;              // dış köşe kirişinin hücresi
+    const ic = (y) => { const g = araDog(EYF.bosluk, y + 0.5); return g > 0.5 ? Math.round(g) : 0; };
+    // ---- çapraz bağ panelleri: panel yüksekliği ayak genişliğinin 0,6 katı
+    const panel = [];
+    for (let y = 4; y < 272;) { const p = Math.max(6, Math.min(14, Math.round((dis(y) - ic(y)) * 0.6))); panel.push([y, Math.min(272, y + p)]); y += p; }
+    // ---- ayaklar ve gövde
+    for (let y = 0; y < 273; y++) {
+      const ib = dis(y), ia = ic(y), tek = ia === 0;
+      if (y < 4) {   // taş ayak blokları (her köşe kirişinin altında)
+        for (const cu of [ia, ib]) for (const cw of [ia, ib]) if (cu <= cw)
+          for (let u = Math.max(35, cu - 3); u <= Math.min(61, cu + 3); u++) for (let w = Math.max(35, cw - 3); w <= Math.min(61, cw + 3); w++) koy(u, y, w, TAS);
+      }
+      koy(ib, y, ib); koy(ia, y, ib); if (!tek) koy(ia, y, ia);
+      const pn = panel.find((q) => y >= q[0] && y < q[1]);
+      if (!pn) continue;
+      const yuz = (u) => { koy(u, y, ib); if (!tek) koy(u, y, ia); };
+      if (y === pn[0]) for (let u = ia; u <= ib; u++) yuz(u);
+      const t0 = (y - pn[0]) / (pn[1] - pn[0]), t1 = (y + 1 - pn[0]) / (pn[1] - pn[0]);
+      const a0 = Math.round(ia + t0 * (ib - ia)), a1 = Math.max(a0, Math.round(ia + t1 * (ib - ia)));
+      for (let u = a0; u <= Math.min(ib, a1); u++) { yuz(u); yuz(ia + ib - u); }
+    }
+    // ---- süs kemerleri (dört yüzde), kemerle kiriş arasındaki dikmeler
+    const K = EYF.kemer, ky = K.tepe - K.R;
+    for (let y = 4; y < EYF.kiris[0]; y++) {
+      const ib = dis(y), ia = ic(y);
+      for (let u = 0; u < ia; u++) {
+        const d = Math.hypot(u + 0.5, y + 0.5 - ky);
+        if (d < K.R && d >= K.R - 2) koy(u, y, ib);
+        else if (d >= K.R && u % 6 === 3 && y > K.tepe - 12) koy(u, y, ib);
+      }
+    }
+    // ---- kat altı kafes kirişleri
+    const kafes = (y0, y1) => { for (let y = y0; y < y1; y++) { const ib = dis(y), dy = y - y0; for (let u = 0; u <= ib; u++) if (y === y0 || y === y1 - 1 || (u + dy) % 6 === 0 || ((u - dy) % 6 + 6) % 6 === 0) koy(u, y, ib); } };
+    kafes(EYF.kiris[0], EYF.kat[0]); kafes(EYF.kiris[1], EYF.kat[1]);
+    // ---- 1. kat: ortası boş döşeme, korkuluk, köşkler (OSM çizimleri)
+    const k1 = EYF.kat[0], r1 = EYF.katYari[0];
+    for (let u = 0; u < r1; u++) for (let w = u; w < r1; w++) if (w >= 14) koy(u, k1, w, DOSEME);
+    for (let u = 0; u < r1; u++) { koy(u, k1 + 1, r1 - 1); koy(u, k1 - 1, r1 - 1); }
+    for (const q of ELLE_PLAN.eyfel.parca) if (q.h === 64 && q.ad) hucreler(q.g, (x, z) => { for (let y = k1 + 1; y < 64; y++) v.set(x, y, z, ton(y === 63 ? DOSEME : ((x + z) % 3 === 0 ? KOSK : CAM), x, y, z)); });
+    // ---- 2. kat: iki düzey
+    const k2 = EYF.kat[1], r2 = EYF.katYari[1];
+    for (let u = 0; u < r2; u++) for (let w = u; w < r2; w++) { koy(u, k2, w, DOSEME); if (w < r2 - 2) koy(u, k2 + 4, w, DOSEME); }
+    for (let u = 0; u < r2; u++) { koy(u, k2 + 1, r2 - 1); if (u % 3 === 0 && u < r2 - 2) for (let y = k2 + 1; y < k2 + 4; y++) koy(u, y, r2 - 3); }
+    // ---- 3. kat, çan kulesi ve anten direği
+    const k3 = EYF.kat[2], r3 = EYF.katYari[2];
+    for (let y = 273; y < k3; y++) { const r = dis(y) + 1 + (y - 272); for (let u = 0; u <= r; u++) koy(u, y, r); }
+    const dolu = (r, y, c) => { for (let u = 0; u < r; u++) for (let w = u; w < r; w++) koy(u, y, w, c); };
+    dolu(r3, k3, DOSEME);
+    for (let y = k3 + 1; y < k3 + 4; y++) for (let u = 0; u < r3; u++) koy(u, y, r3 - 1, u % 2 ? CAM : null);
+    dolu(r3, k3 + 4, DOSEME);
+    for (let y = k3 + 5; y < k3 + 8; y++) for (let u = 0; u < r3; u += 2) koy(u, y, r3 - 1);
+    dolu(r3, k3 + 8, DOSEME);
+    for (let y = k3 + 9; y < k3 + 14; y++) { for (let u = 0; u < 4; u++) koy(u, y, 3, u % 2 ? CAM : null); }
+    dolu(4, k3 + 14, DOSEME);
+    for (let y = k3 + 15; y < 296; y++) { const r = Math.max(1, 3 - Math.floor((y - k3 - 15) / 2)); koy(r, y, r); koy(0, y, r); }
+    for (let y = 296; y < 300; y++) dolu(1, y);
+    for (let y = 300; y < EYF.h; y++) { dolu(y < 312 ? 2 : 1, y, y < 312 && y % 3 === 0 ? 0x86857f : ANTEN); }
+    for (const [x, z] of [[-20, -30], [-17, -31], [4, -22], [25, -40], [-28, 10], [30, -6], [0, 0], [3, 2], [-52, -58]]) v.person(x, z);
+    return { v, W, H, D, zemin: 'pave' };
+  }
+  ELLE['fr-eyfel-kulesi'] = {
+    kur: kurEyfel, EYF,
+    bilgi: {
+      elle: true, ad: 'Eyfel Kulesi',
+      gercek: 'Yükseklik 330 m (antenle). Taban dıştan dışa 124,90 m, ayaklar arası açıklık 74,24 m, her ayak 25 m. Katlar 57,63 / 115,73 / 276,13 m; kat platformları 70,69 / 40,96 / 18,65 m. Kemerler 39 m yüksek, 74 m çaplı',
+      kaynaklar: [['toureiffel.paris: Chiffres clés', 'https://www.toureiffel.paris/fr/le-monument/chiffres-cle'],
+        ['Wikipédia: Tour Eiffel', 'https://fr.wikipedia.org/wiki/Tour_Eiffel'],
+        ['toureiffel.paris: boya', 'https://www.toureiffel.paris/en/the-monument/painting-eiffel-tower'],
+        ['OSM way/5013364', 'https://www.openstreetmap.org/way/5013364']],
+      tahmin: 'Gövdenin kat aralarındaki genişliği OSM parçalarından, eğrisi ara değer. Ayakların kalınlığı ve 170 m\'de birleşmesi tahmin. Kafes sadeleştirildi: gerçekte çok daha sık. Tepe köşkü ve anten stilize; asansörler, merdivenler ve zemindeki gişeler çizilmedi',
+      aciklama: 'Her ayak dört köşe kirişi, çapraz bağlar ve yatay kuşaklarla, 1 küp kalınlığında kafes olarak kuruldu. 1. kat köşkleri OpenStreetMap çizimlerinden.',
+    },
+  };
+  /* ================= Kurtarıcı İsa Heykeli =================
+     Çerçeve: kaide (şapel) çizimine hizalı, merkez (0,0); heykel küçük z'ye (doğuya, seyir terasına) bakar. */
+  const CRI = {
+    kaide: 8,        // kaide yüksekliği (yayımlanmış)
+    heykel: 30,      // heykel yüksekliği (yayımlanmış)
+    acik: 28,        // kol açıklığı (yayımlanmış)
+    bas: 4,          // baş 3,75 m (yayımlanmış)
+    el: 3,           // el 3,2 m (yayımlanmış)
+    omuz: 25,        // omuz üstü, heykel tabanından (tahmin)
+  };
+  function kurCristo() {
+    const L = ELLE_PLAN.cristo, pay = 8;
+    const [tx0, tx1, tz0, tz1] = kutu(L.teras);
+    const ox = Math.max(-tx0, CRI.acik / 2) + pay, oz = -tz0 + pay, W = ox + Math.max(tx1, CRI.acik / 2) + pay, D = oz + tz1 + pay, H = CRI.kaide + CRI.heykel + 1;
+    const v = new Vox(W, H, D, ox, oz);
+    const TAS = 0xc9ccc0, TAS2 = 0xb9bdb0, TAS3 = 0xd6d9cd, MERMER = 0x3b3c40, MERMER2 = 0x2e2f33, DOSEME = 0xbdb6a6, KORKULUK = 0x9d9788;
+    // ---- seyir terası: zemin katmanında döşeme, kenarında 1 m korkuluk (OSM yaya alanı)
+    hucreler(L.teras, (x, z) => { v.set(x, -1, z, ton(DOSEME, x, 0, z)); if (kenarUzak(L.teras, x + 0.5, z + 0.5) < 0.75) v.set(x, 0, z, ton(KORKULUK, x, 0, z)); });
+    // ---- kaide: OSM'deki şapel çizimi (köşeleri pahlı kare), siyah mermer
+    const K = CRI.kaide;
+    hucreler(L.sapel, (x, z) => { for (let y = 0; y < K; y++) v.set(x, y, z, ton(y === 0 || y === K - 1 ? MERMER2 : MERMER, x, y, z)); });
+    for (let y = 1; y < 4; y++) for (const x of [-1, 0]) v.set(x, y, kutu(L.sapel)[2], 0x6a4e36);   // şapel kapısı (stilize)
+    // ---- gövde: eliptik dilimler; s = heykel tabanından yükseklik
+    const tas = (x, y, z) => ton((x & 1) && y < K + 20 ? TAS2 : TAS, x, y, z);
+    const dilim = (s0, s1, rx, rz, cz = 0) => v.ell(0, cz, rx, rz, K + s0, K + s1, tas);
+    dilim(0, 2, 3.6, 3.1); dilim(2, 7, 3.4, 2.9); dilim(7, 12, 3.2, 2.8); dilim(12, 18, 3.0, 2.7);
+    dilim(18, 21, 3.2, 2.8); dilim(21, 23, 3.6, 2.8); dilim(23, CRI.omuz, 4.1, 2.6);
+    dilim(CRI.omuz, CRI.omuz + 1, 1.2, 1.2, -0.2);                        // boyun
+    const b0 = CRI.heykel - CRI.bas;
+    dilim(b0, b0 + 1, 1.5, 1.6, -0.5); dilim(b0 + 1, b0 + 3, 1.7, 1.9, -0.5); dilim(b0 + 3, b0 + 4, 1.3, 1.5, -0.3);   // baş, hafifçe öne eğik
+    // ---- kollar: omuz düzeyinde yatay; gövdeye yakın yerde sarkan yen
+    const ust = K + CRI.omuz, yar = CRI.acik / 2;
+    for (let u = 3; u < yar; u++) {
+      const el = u >= yar - CRI.el;
+      const alt = el ? 1 : u < 5 ? 6 : u < 7 ? 5 : u < 10 ? 4 : 3;      // kolun (yenin) kalınlığı
+      const der = u < 9 ? 2 : 1;                                                                // yarı derinlik
+      for (const sx of [1, -1]) { const x = sx > 0 ? u : -u - 1; for (let y = ust - (el ? 2 : 1) - alt + 1; y <= ust - (el ? 2 : 1); y++) for (let z = -der; z < der; z++) v.set(x, y, z, ton(el ? TAS3 : TAS, x, y, z)); }
+    }
+    for (const [x, z] of [[-1, -12], [1, -14], [3, -20], [-2, -28], [2, -30], [0, -44], [-6, 5], [7, 6], [-8, -4]]) v.person(x, z);
+    return { v, W, H, D, zemin: 'grass' };
+  }
+  ELLE['br-kurtarici-isa-heykeli'] = {
+    kur: kurCristo, CRI,
+    bilgi: {
+      elle: true, ad: 'Kurtarıcı İsa Heykeli',
+      gercek: 'Heykel 30 m, kaide 8 m, toplam 38 m. Kol açıklığı 28 m. Baş 3,75 m, eller 3,2 m. Doğuya, Guanabara Körfezi\'ne bakar. Betonarme, sabuntaşı kaplama; kaide siyah mermer',
+      kaynaklar: [['Wikipedia: Christ the Redeemer', 'https://en.wikipedia.org/wiki/Christ_the_Redeemer_(statue)'],
+        ['São Paulo Meclisi haberi', 'https://www.al.sp.gov.br/noticia/?id=310849'],
+        ['Wikipédia: Cristo Redentor', 'https://pt.wikipedia.org/wiki/Cristo_Redentor'],
+        ['OSM way/105667349', 'https://www.openstreetmap.org/way/105667349']],
+      tahmin: 'Gövdenin genişliği, kol kalınlığı, omuz yüksekliği ve yenlerin biçimi tahmin; yüz ayrıntısı yok. Kaide planı OSM\'deki şapel çiziminden (OSM\'de "doğrulanmalı" notu var). Teras düz çizildi: merdivenler, yürüyen merdivenler ve dağ yok',
+      aciklama: 'Kaide ve seyir terası OpenStreetMap çizimlerinden; heykel yayımlanmış ölçülere göre 1 metrelik küplerle elle kuruldu.',
+    },
+  };
 })();

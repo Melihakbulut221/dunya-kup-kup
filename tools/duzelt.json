@@ -6,13 +6,17 @@
   "nomyok": true
  },
  "br-kurtarici-isa-heykeli": {
-  "atla": "OSM'de bina olarak çizilmemiş (heykel)"
+  "elle": {
+   "h": 38
+  }
  },
  "au-flinders-street-gari": {
   "atla": "OSM aramasında yalnızca istasyon noktası bulundu, bina eşleşmedi"
  },
  "fr-eyfel-kulesi": {
-  "ayak": true
+  "elle": {
+   "h": 330
+  }
  },
  "kz-bayterek-kulesi": {
   "atla": "OSM'de yalnızca tepedeki küre çizilmiş, gövde yok"
